@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kart Rush | Hackathon project brief</title>
+<meta name="description" content="Race your own best lap in a browser kart game built with Go, WebAssembly and Three.js.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<header><span class="flag"></span><b>Código Facilito Hackathon</b><span>Powered by AWS</span><span class="end">2026 &nbsp; / &nbsp; Video games</span></header>
+<section class="hero">
+<div>
+<small>Orbit Circuit &nbsp; / &nbsp; Time trial</small>
+<h1>KART<br><em>RUSH</em></h1>
+<h2>Chase your best lap.</h2>
+<p>Open the game in Chrome, take the inside line and release a charged drift for a burst of speed. On your next run, a ghost shows exactly where your best lap pulled ahead.</p>
+<nav><!-- PLAY --><a href="https://github.com/dignelidxdx/kart-rush">View source ↗</a></nav>
+</div>
+<figure><img src="./track.jpg" width="1280" height="819" alt="A fox driving a red kart toward the first checkpoint on Orbit Circuit"><figcaption>Orbit Circuit <span>In-game capture</span></figcaption></figure>
+</section>
+<section class="columns">
+<article><small>01 &nbsp; / &nbsp; The challenge</small><h3>Practice on your time</h3><p>A stopwatch tells you how fast you drove. A ghost shows you where to improve. Players can race their own best performance without installing a game or waiting for an opponent.</p></article>
+<article><small>02 &nbsp; / &nbsp; The game</small><h3>One lap, two uses for Go</h3><p>Three.js draws the track. Go runs the simulation in the browser through WebAssembly. When a player submits a lap, the Go API replays the controls at 60 ticks per second to verify the time.</p></article>
+<article><small>03 &nbsp; / &nbsp; AWS architecture</small><h3>Keep steering local</h3><p>The deployment plan uses Amplify Hosting for the game. API Gateway sends leaderboard requests to Lambda. DynamoDB stores the ten fastest verified runs and their replays.</p></article>
+</section>
+<aside><small>Reflection<br>Building with ChatGPT</small><p>Working with ChatGPT helped me turn a broad idea into a question I could try on the track. Could a single lap teach me how to drive the next one better? That question led me to focus on the ghost replay.</p></aside>
+<footer><b>Digneli Dávila</b><span> Kart Rush &nbsp; / &nbsp; Project brief</span><button onclick="window.print()">Save as PDF ↓</button></footer>
+</main>
+</body></html>

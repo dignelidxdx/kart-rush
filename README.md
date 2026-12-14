@@ -6,6 +6,20 @@ Kart Rush is a browser-based kart racing game inspired by classic arcade
 racing. It features an original 3D practice circuit, drifting, boosts, a
 personal best ghost and a verified time-trial API.
 
+## Project brief on GitHub Pages
+
+The [one-page brief](brief/index.html) has a print layout. The game runs
+separately on Amplify. To publish only the brief, select **Settings → Pages
+→ Build and deployment → Source → GitHub Actions**. In **Settings → Secrets
+and variables → Actions → Variables**, set `AMPLIFY_URL` to the public
+HTTPS origin of the game. The play button stays hidden until it is set.
+
+Run **Actions → Publish Kart Rush brief → Run workflow** on `main`.
+Repeat after changing the variable. Pushes to `main` that change the brief
+or its workflow also trigger deployment. The workflow uploads only the HTML,
+stylesheet and screenshot. Use the deployment URL for the brief and the
+Amplify URL for the playable demo.
+
 ## Technologies
 
 - **Go** implements the race simulation and HTTP API.

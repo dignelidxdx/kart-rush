@@ -1,0 +1,60 @@
+name: Publish Kart Rush brief
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'brief/**'
+      - '.github/workflows/brief-pages.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kart-rush-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: brief
+      - name: Assemble the three public files
+        env:
+          AMPLIFY_URL: ${{ vars.AMPLIFY_URL }}
+        run: |
+          mkdir _site
+          cp brief/style.css brief/track.jpg _site/
+          node --input-type=module <<'JS'
+          import {readFileSync, writeFileSync} from 'node:fs'
+          const html = readFileSync('brief/index.html','utf8')
+          const origin = process.env.AMPLIFY_URL?.trim().replace(/\/$/, '')
+          let link = ''
+          if (origin) {
+            const url = new URL(origin)
+            if (url.protocol !== 'https:' || url.origin !== origin) {
+              throw new Error('AMPLIFY_URL must be an HTTPS origin')
+            }
+            link = '<a class="play" href="' + url.origin + '/">Play Kart Rush ↗</a>'
+          }
+          writeFileSync('_site/index.html',html.replace('<!-- PLAY -->',link))
+          JS
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

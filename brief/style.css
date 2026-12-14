@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:#121830;font:16px/1.48 Arial,sans-serif}
+main{max-width:1200px;margin:auto;padding:0 5%}
+header,footer,nav,figcaption{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,footer{padding:20px 0;font-size:14px}
+header{border-bottom:2px solid}
+.flag{width:42px;height:24px;background:repeating-conic-gradient(#121830 0 25%,transparent 0 50%) 0/16px 16px;transform:skew(-12deg)}
+.end,button{margin-left:auto}
+small,.end,figcaption{font:700 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.07em}
+.hero{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:5%;padding:40px 0}
+h1{font:italic 1000 clamp(80px,10vw,132px)/.8 Arial,sans-serif;letter-spacing:-.085em;margin:25px 0}
+em{color:#e83a32}
+h2,h3,p,figure{margin:0}
+h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.045em}
+p{margin-top:9px}
+nav{margin-top:20px}
+a,button{font:700 14px Arial;color:inherit;text-underline-offset:4px}
+a.play{padding:12px 17px;background:#d3fa40;text-decoration:none;border:2px solid;box-shadow:3px 3px #121830}
+img{display:block;width:100%;height:auto}
+figcaption{background:#121830;color:white;padding:10px 14px;justify-content:space-between}
+figcaption span,aside small{color:#d3fa40}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;border-top:2px solid;padding:28px 0}
+h3{font-size:21px;letter-spacing:-.035em;margin-top:9px}
+aside{background:#121830;color:white;padding:25px;display:grid;grid-template-columns:1fr 3fr;align-items:center;gap:18px}
+aside p{font:italic 20px/1.4 Georgia,serif;margin:0}
+button{cursor:pointer;border:0;background:none;text-decoration:underline}
+@media screen and (max-width:780px){
+.hero,.columns,aside{grid-template-columns:1fr;gap:24px}
+header,footer{gap:8px;font-size:12px}
+.end{width:100%}
+.hero{padding:24px 0}
+h1{font-size:clamp(72px,20vw,110px)}
+}
+@page{size:A4;margin:12mm}
+@media print{
+body{print-color-adjust:exact;font-size:13px}
+main{padding:0}
+header,footer{font-size:12px}
+h1{font-size:78px}
+h3{font-size:17px}
+small,.end,figcaption{font-size:10px}
+.hero{padding:24px 0}
+aside p{font-size:17px}
+button{display:none}
+}
