@@ -1,0 +1,72 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Kart Rush verified time trials
+Parameters:
+  WebOrigin:
+    Type: String
+    AllowedPattern: 'https://[a-zA-Z0-9.-]+'
+Resources:
+  Scores:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: Course
+          AttributeType: S
+      KeySchema:
+        - AttributeName: Course
+          KeyType: HASH
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      CorsConfiguration:
+        AllowOrigins: [!Ref WebOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type]
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+  Verify:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../bin/lambda.zip
+      Runtime: provided.al2023
+      Handler: bootstrap
+      Architectures: [arm64]
+      MemorySize: 256
+      Timeout: 8
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Scores
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt Scores.Arn
+      Events:
+        Runs:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Method: GET
+            Path: /api/v1/orbit-v1/runs
+        Save:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Method: POST
+            Path: /api/v1/orbit-v1/runs
+        Replay:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Method: GET
+            Path: /api/v1/orbit-v1/runs/{id}
+Outputs:
+  ApiOrigin:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  ScoreTable:
+    Value: !Ref Scores

@@ -1,0 +1,105 @@
+openapi: 3.0.3
+info:
+  title: Kart Rush time trials
+  version: 0.1.0
+  description: Anonymous demo runs for Orbit v1. No account or authentication required.
+servers:
+  - url: /
+security: []
+paths:
+  /api/v1/orbit-v1/runs:
+    get:
+      operationId: standings
+      summary: List the ten fastest retained runs
+      description: Sort by ticks then ID. The local store resets when the API restarts.
+      responses:
+        '200':
+          description: Ranked attempts, fastest first
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 10
+                items:
+                  $ref: '#/components/schemas/Result'
+    post:
+      operationId: submitRun
+      summary: Verify a complete lap and return its result
+      description: Submit one integer per tick. The response does not guarantee top-ten retention. Identical normalized submissions share an ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recording'
+      responses:
+        '200':
+          description: Verified result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '400':
+          description: Invalid JSON, alias, length or input mask
+        '409':
+          description: Concurrent update. Retry the same recording.
+        '503':
+          description: Leaderboard storage unavailable
+        '413':
+          description: Request exceeds 65536 bytes
+        '415':
+          description: Expected application/json
+        '422':
+          description: The lap must finish on the final tick
+  /api/v1/orbit-v1/runs/{id}:
+    get:
+      operationId: replay
+      summary: Load the inputs for a retained ghost
+      description: A faster run may have displaced the requested recording.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Replay from the starting line
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recording'
+        '404':
+          description: Run not retained
+components:
+  schemas:
+    Recording:
+      type: object
+      additionalProperties: false
+      required: [alias, inputs]
+      properties:
+        alias:
+          type: string
+          pattern: '^[A-Za-z0-9_]{1,16}$'
+        inputs:
+          description: 60 Hz masks. Add throttle 1, brake 2, left 4, right 8 and drift 16.
+          type: array
+          minItems: 1
+          maxItems: 18000
+          items:
+            type: integer
+            minimum: 0
+            maximum: 31
+    Result:
+      type: object
+      required: [id, alias, ticks]
+      properties:
+        id:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+        alias:
+          type: string
+        ticks:
+          type: integer
+          minimum: 1
+          maximum: 18000
