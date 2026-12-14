@@ -5,6 +5,9 @@ Parameters:
   WebOrigin:
     Type: String
     AllowedPattern: 'https://[a-zA-Z0-9.-]+'
+  LocalOrigin:
+    Type: String
+    Default: http://localhost:8088
 Resources:
   Scores:
     Type: AWS::DynamoDB::Table
@@ -23,7 +26,7 @@ Resources:
     Properties:
       StageName: '$default'
       CorsConfiguration:
-        AllowOrigins: [!Ref WebOrigin]
+        AllowOrigins: [!Ref WebOrigin, !Ref LocalOrigin]
         AllowMethods: [GET, POST, OPTIONS]
         AllowHeaders: [Content-Type]
       DefaultRouteSettings:

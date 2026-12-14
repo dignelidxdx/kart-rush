@@ -20,8 +20,7 @@ npm --prefix web run lint:api
 ~~~
 
 This creates a Linux ARM64 bootstrap in `bin/lambda.zip` and a static
-`bin/web.zip`. The initial web package expects a same-origin API. Use the
-second build in step 4 for Amplify. Keep artifacts out of Git.
+`bin/web.zip`. Keep artifacts out of Git.
 
 ## 2. Reserve the web origin
 
@@ -49,11 +48,12 @@ the change set in CloudFormation before execution.
 ~~~powershell
 aws cloudformation package --template-file infra/template.yaml --s3-bucket $bucket --s3-prefix kart-rush --output-template-file bin/packaged.yaml --region $region
 aws cloudformation validate-template --template-body file://bin/packaged.yaml --region $region
-aws cloudformation deploy --template-file bin/packaged.yaml --stack-name $stack --capabilities CAPABILITY_IAM --parameter-overrides "WebOrigin=$origin" --region $region --no-execute-changeset
+aws cloudformation deploy --template-file bin/packaged.yaml --stack-name $stack --capabilities CAPABILITY_IAM --parameter-overrides "WebOrigin=$origin" --region $region --no-fail-on-empty-changeset
 ~~~
 
-Execute that change set in the console. Wait for CREATE_COMPLETE or
-UPDATE_COMPLETE. Then read the API origin and check the initial standings.
+This command prompts before it executes the CloudFormation change set. Review
+the displayed resources and costs before approving. Wait for CREATE_COMPLETE
+or UPDATE_COMPLETE. Then read the API origin and check the initial standings.
 
 ~~~powershell
 $api = aws cloudformation describe-stacks --stack-name $stack --region $region --query "Stacks[0].Outputs[?OutputKey=='ApiOrigin'].OutputValue | [0]" --output text
@@ -63,7 +63,9 @@ Invoke-RestMethod "$api/api/v1/orbit-v1/runs"
 ## 4. Connect Amplify and publish the browser build
 
 ~~~powershell
-./infra/package.ps1 -ApiOrigin $api
+$env:VITE_API_ORIGIN = $api
+npm --prefix web run build
+Compress-Archive -Path web/dist/* -DestinationPath bin/web.zip -Force
 $job = aws amplify create-deployment --app-id $app.appId --branch-name main --region $region --output json | ConvertFrom-Json
 Invoke-WebRequest -Method Put -Uri $job.zipUploadUrl -InFile bin/web.zip -ContentType 'application/zip'
 aws amplify start-deployment --app-id $app.appId --branch-name main --job-id $job.jobId --region $region

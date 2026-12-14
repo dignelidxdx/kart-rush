@@ -1,6 +1,23 @@
 # Kart Rush
 
-A browser-based kart racing game inspired by classic arcade racers, featuring original tracks, drifting, boosts, and ghost lap challenges.
+> **A project developed for the Código Facilito Hackathon, powered by AWS.**
+
+Kart Rush is a browser-based kart racing game inspired by classic arcade
+racing. It features an original 3D practice circuit, drifting, boosts, a
+personal best ghost and a verified time-trial API.
+
+## Technologies
+
+- **Go** implements the race simulation and HTTP API.
+- **WebAssembly** runs the shared Go simulation in the browser.
+- **TypeScript, Vite and Three.js** power the web interface and 3D graphics.
+- **Docker Compose** runs the web server and API locally.
+- **OpenAPI and Swagger UI** describe and explore the HTTP API.
+- **AWS deployment target:** Amplify Hosting, API Gateway, Lambda and DynamoDB.
+
+The AWS infrastructure and deployment instructions are in the repository.
+The current game can be run locally with Docker Compose. AWS deployment and
+the public online demo are still pending.
 
 Orbit is the first practice circuit. Hold throttle to follow the bend, steer
 toward the inside and release a charged drift to beat your personal ghost.
@@ -107,5 +124,5 @@ Go simulation lives in `internal/race`, the browser bridge in `cmd/wasm`
 and the local service in `cmd/api`. Keep simulation changes independent of
 rendering. Format Go with gofmt and TypeScript with Prettier.
 
-Pending work includes a varied course, sound, rival selection in the game,
-performance measurements, cloud integration checks and public deployment.
+Pending work includes additional tracks, sound, rival selection, performance
+measurements, cloud integration checks and public deployment.
