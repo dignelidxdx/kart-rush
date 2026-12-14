@@ -10,6 +10,16 @@ declare global {
 }
 
 const el = (id: string) => document.getElementById(id)!;
+const controls = el("controls") as HTMLDetailsElement;
+if (matchMedia("(max-width: 900px), (max-height: 600px)").matches) {
+  controls.open = false;
+}
+controls.addEventListener("keydown", (event) => {
+  if (event.code === "Enter" || event.code === "Space") event.stopPropagation();
+});
+controls.querySelector("summary")!.addEventListener("click", (event) => {
+  if (event.detail > 0) (event.currentTarget as HTMLElement).blur();
+});
 const start = el("start") as HTMLButtonElement;
 const form = document.querySelector("form")!;
 const time = (ticks: number) => (ticks / 60).toFixed(3) + " s";

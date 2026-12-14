@@ -109,6 +109,48 @@ form,
   display: none;
 }
 footer {
-  font-size: 14px;
+  font-size: 13px;
   color: #c1c9e6;
+}
+#controls, #best {
+  position: absolute;
+  background: #10152aeb;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#controls {
+  top: calc(46px + clamp(20px, 2.5vw, 38px));
+  right: 4vw;
+  width: min(264px, 88vw);
+  z-index: 2;
+  max-height: calc(100% - 90px);
+  overflow: auto;
+}
+#controls:not([open]) { width: auto; }
+summary {
+  cursor: pointer;
+  padding: 10px 15px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+#controls div { padding: 0 15px 14px; }
+#controls p { margin: 0; }
+#controls p + p { margin-top: 10px; }
+#controls b, summary, footer a:hover, footer span a { color: #d7ff44; }
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  background: #35405e;
+  border-radius: 4px;
+  font: 700 13px monospace;
+}
+#best { bottom: 4%; left: 4vw; padding: 8px 12px; }
+footer nav { display: flex; gap: 18px; }
+footer a { text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  footer { justify-content: center; gap: 6px 16px; text-align: center; }
+  #best { font-size: 12px; }
+  #boost { bottom: 15%; }
 }
