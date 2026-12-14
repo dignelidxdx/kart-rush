@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kart Rush · Orbit</title>
+    <meta name="theme-color" content="#10152a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="/generated/wasm_exec.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>KART <i>RUSH</i></strong
+      ><span>01 &nbsp; / &nbsp; ORBIT CIRCUIT</span
+      ><a href="/docs/" target="_blank" rel="noopener">API docs ↗</a>
+    </header>
+    <main>
+      <canvas aria-label="Orbit practice track"></canvas>
+      <section id="hud">
+        <span id="clock">0.000 s</span><span id="gates">GATES 0/3</span
+        ><span id="speed">0 km/h</span>
+      </section>
+      <section id="overlay">
+        <small id="label">TIME TRIAL &nbsp; / &nbsp; 1 LAP</small>
+        <h1 id="message">Loading…</h1>
+        <button id="start" hidden>Start engine ↗</button>
+        <form hidden>
+          <input
+            aria-label="Driver alias"
+            placeholder="Driver alias"
+            required
+            maxlength="16"
+            pattern="[A-Za-z0-9_]{1,16}"
+          /><button>Submit time</button>
+        </form>
+        <div id="feedback" role="status"></div>
+      </section>
+      <div id="boost"></div>
+    </main>
+    <footer>
+      <span>WASD / ↑↓←→ &nbsp; Drive</span><span>Space &nbsp; Drift</span
+      ><span>P &nbsp; Pause</span><span>R &nbsp; Retry</span
+      ><span id="best">No ghost yet</span>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
