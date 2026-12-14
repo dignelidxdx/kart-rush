@@ -22,6 +22,28 @@ is exposed on loopback. It serves the static build and forwards /api/ to Go.
 The first build downloads images and npm dependencies. No cloud account is needed.
 For a port conflict set `$env:KART_PORT='8090'` in PowerShell before starting.
 
+### View and use Swagger UI
+
+With Compose running, open [http://localhost:8088/docs/](http://localhost:8088/docs/)
+in Chrome. Expand an endpoint and select **Try it out**, then **Execute**.
+The browser sends the request to the local API through Nginx.
+
+Available operations:
+
+- `GET /api/v1/orbit-v1/runs` lists the fastest retained runs.
+- `POST /api/v1/orbit-v1/runs` submits an alias and a full lap recording for verification.
+- `GET /api/v1/orbit-v1/runs/{id}` returns a retained recording for ghost playback.
+
+The POST body needs an alias containing 1–16 letters, numbers or underscores,
+and an `inputs` array of per-tick control masks. Complete a lap in the game
+and submit a driver alias to see a valid example in the browser network panel.
+An empty request body or incomplete lap will be rejected. GET standings works
+immediately and returns an empty list until a lap is submitted.
+
+Swagger UI is served with the app, so it does not require internet access.
+If the documentation page does not load, check container health with
+`docker compose ps` and inspect recent output with `docker compose logs --tail 50`.
+
 Use `docker compose logs --tail 50` for diagnosis and `docker compose down`
 to stop and remove the local containers. Server standings reset on restart.
 Browser records belong to the exact origin, including the port.
