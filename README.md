@@ -17,19 +17,6 @@ The Amplify demo environment was created on December 14, 2026, and is planned
 to be shut down after three days to avoid ongoing AWS resource usage. The live
 demo may become unavailable after that shutdown.
 
-## Publish the project brief on GitHub Pages
-
-The [one-page brief](brief/index.html) has a print layout. The game runs
-separately on Amplify. To publish only the brief, select **Settings → Pages
-→ Build and deployment → Source → GitHub Actions**. In **Settings → Secrets
-and variables → Actions → Variables**, set `AMPLIFY_URL` to the public
-HTTPS origin of the game. The play button stays hidden until it is set.
-
-Run **Actions → Publish Kart Rush brief → Run workflow** on `main`.
-Repeat after changing the variable. Pushes to `main` that change the brief or
-its workflow also trigger deployment. The workflow uploads only the brief
-HTML, stylesheet and circuit illustration.
-
 ## Technologies
 
 - **Go** implements the race simulation and HTTP API.
