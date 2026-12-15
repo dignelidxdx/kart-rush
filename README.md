@@ -14,7 +14,7 @@ personal best ghost and a verified time-trial API.
 - [Play the live demo on AWS Amplify](https://main.d10bfnkw5jooi8.amplifyapp.com/)
 
 The Amplify demo environment was created on December 14, 2026, and is planned
-to be shut down after three days to avoid ongoing AWS resource usage. The live
+to be shut down after 3 days to avoid ongoing AWS resource usage. The live
 demo may become unavailable after that shutdown.
 
 ## Technologies
