@@ -9,6 +9,9 @@ import (
 
 func main() {
 	states := [2]race.State{race.Start(), race.Start()}
+	// Step updates the state based on the input mask.
+	// exposes a function to JavaScript that takes an index and a mask,
+	// updates the corresponding state, and returns the updated state as a map.
 	js.Global().Set("kartStep", js.FuncOf(func(_ js.Value, args []js.Value) any {
 		s := &states[args[0].Int()]
 		mask := args[1].Int()
