@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
+// Prepare the public/generated directory for the web client.
 const out = resolve("public/generated");
 mkdirSync(out, { recursive: true });
 const root = execFileSync("go", ["env", "GOROOT"], { encoding: "utf8" }).trim();

@@ -20,6 +20,7 @@ type State struct {
 
 func Start() State { return State{Radius: 40, Status: "running"} }
 
+// Step updates the state based on the input mask.
 func (s *State) Step(mask int) {
 	if s.Status != "running" {
 		return

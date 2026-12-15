@@ -34,15 +34,35 @@ speed in m/s, charge, boost ticks, elapsed ticks, gates and status.
 Use integer ticks for sorting and display seconds only at the UI boundary.
 Changing the simulation requires a new version and isolated standings.
 
-## AWS target (pending)
+## Backend boundaries
 
-Serve the Vite dist directory through Amplify Hosting with HTTPS and the
-application/wasm MIME type. The web build targets an API Gateway HTTP API
-with a Go Lambda adapter. DynamoDB holds one bounded top-ten snapshot per
-course version. A strongly consistent read and a conditional revision check
-prevent lost updates. Competing submissions can receive HTTP 409 and retry.
-This favors low-volume demo traffic. Split records by run if the hot key
-or full snapshot reads become expensive. No public table access.
+The Go backend keeps the simulation in `internal/race` so the WASM bridge and
+server verification use the same deterministic rules. Leaderboard behavior is
+organized under `internal/leaderboard`:
+
+- `domain` owns verified results, recordings and bounded standings.
+- `application` implements submit, list and replay use cases.
+- `ports` defines the repository contract and storage conflict signal.
+- `adapters/httpapi` translates HTTP requests and responses.
+- `adapters/memory` supports the local API process.
+- `adapters/dynamodb` loads and conditionally saves the cloud standings.
+- `cmd/api` wires the repository, use cases and HTTP adapter for each runtime.
+
+The current service is synchronous and needs no event queue. If verified-run
+processing later gains asynchronous work, publish a domain/application event
+after verification and persistence through a narrow publisher port, then add
+an SQS or EventBridge adapter. Keep queue delivery and AWS SDK types out of the
+race domain.
+
+## AWS deployment
+
+Amplify Hosting serves the Vite build over HTTPS with the application/wasm
+MIME type. API Gateway HTTP API invokes a Go Lambda adapter. DynamoDB holds
+one bounded top-ten snapshot per course version. A strongly consistent read
+and conditional revision check prevent lost updates. Competing submissions
+can receive HTTP 409 and retry. This favors low-volume demo traffic. Split
+records by run if the hot key or full snapshot reads become expensive. The
+table is accessible only through the Lambda execution role.
 
 [Deployment and rollback](aws-deployment.md)
 
