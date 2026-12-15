@@ -6,7 +6,18 @@ Kart Rush is a browser-based kart racing game inspired by classic arcade
 racing. It features an original 3D practice circuit, drifting, boosts, a
 personal best ghost and a verified time-trial API.
 
-## Project brief on GitHub Pages
+![Kart Rush gameplay screenshot](docs/assets/kart-rush-gameplay.png)
+
+## Project links
+
+- [Project brief and documentation on GitHub Pages](https://dignelidxdx.github.io/kart-rush/)
+- [Play the live demo on AWS Amplify](https://main.d10bfnkw5jooi8.amplifyapp.com/)
+
+The Amplify demo environment was created on December 14, 2026, and is planned
+to be shut down after three days to avoid ongoing AWS resource usage. The live
+demo may become unavailable after that shutdown.
+
+## Publish the project brief on GitHub Pages
 
 The [one-page brief](brief/index.html) has a print layout. The game runs
 separately on Amplify. To publish only the brief, select **Settings → Pages
@@ -15,10 +26,9 @@ and variables → Actions → Variables**, set `AMPLIFY_URL` to the public
 HTTPS origin of the game. The play button stays hidden until it is set.
 
 Run **Actions → Publish Kart Rush brief → Run workflow** on `main`.
-Repeat after changing the variable. Pushes to `main` that change the brief
-or its workflow also trigger deployment. The workflow uploads only the HTML,
-stylesheet and screenshot. Use the deployment URL for the brief and the
-Amplify URL for the playable demo.
+Repeat after changing the variable. Pushes to `main` that change the brief or
+its workflow also trigger deployment. The workflow uploads only the brief
+HTML, stylesheet and circuit illustration.
 
 ## Technologies
 
@@ -30,8 +40,8 @@ Amplify URL for the playable demo.
 - **AWS deployment target:** Amplify Hosting, API Gateway, Lambda and DynamoDB.
 
 The AWS infrastructure and deployment instructions are in the repository.
-The current game can be run locally with Docker Compose. AWS deployment and
-the public online demo are still pending.
+The game can be run locally with Docker Compose or tried in the temporary
+public Amplify demo linked above.
 
 Orbit is the first practice circuit. Hold throttle to follow the bend, steer
 toward the inside and release a charged drift to beat your personal ghost.

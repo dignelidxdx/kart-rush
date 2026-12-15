@@ -9,6 +9,8 @@ const out = resolve("public/generated");
 mkdirSync(out, { recursive: true });
 const root = execFileSync("go", ["env", "GOROOT"], { encoding: "utf8" }).trim();
 // Build the Go WebAssembly binary.
+// This file compiles the Go code in cmd/wasm into a WebAssembly binary 
+// and places it in the public/generated directory.
 execFileSync(
   "go",
   ["build", "-trimpath", "-o", join(out, "game.wasm"), "./cmd/wasm"],
@@ -18,6 +20,7 @@ execFileSync(
     stdio: "inherit",
   },
 );
+// Copy the wasm_exec.js file from the Go root to the public/generated directory.
 copyFileSync(join(root, "lib/wasm/wasm_exec.js"), join(out, "wasm_exec.js"));
 const origin = process.env.VITE_API_ORIGIN || "";
 if (origin && (new URL(origin).origin !== origin || !origin.startsWith("https://"))) {
