@@ -23,6 +23,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: brief
+      - uses: actions/configure-pages@v5
       - name: Assemble the three public files
         env:
           AMPLIFY_URL: ${{ vars.AMPLIFY_URL }}
