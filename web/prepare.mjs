@@ -1,3 +1,5 @@
+// This script prepares the public/generated directory for 
+// the web client by building the Go WebAssembly binary and copying necessary files.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -6,6 +8,7 @@ import { join, resolve } from "node:path";
 const out = resolve("public/generated");
 mkdirSync(out, { recursive: true });
 const root = execFileSync("go", ["env", "GOROOT"], { encoding: "utf8" }).trim();
+// Build the Go WebAssembly binary.
 execFileSync(
   "go",
   ["build", "-trimpath", "-o", join(out, "game.wasm"), "./cmd/wasm"],
