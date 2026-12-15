@@ -1,6 +1,6 @@
 # Kart Rush
 
-> **A project developed for the Código Facilito Hackathon, powered by AWS.**
+> **A project developed for the Código Facilito Hackathon 2026, powered by AWS.**
 
 Kart Rush is a browser-based kart racing game inspired by classic arcade
 racing. It features an original 3D practice circuit, drifting, boosts, a
