@@ -65,9 +65,10 @@ Invoke-RestMethod "$api/api/v1/orbit-v1/runs"
 ~~~powershell
 $env:VITE_API_ORIGIN = $api
 npm --prefix web run build
-Compress-Archive -Path web/dist/* -DestinationPath bin/web.zip -Force
+if ($LASTEXITCODE) { throw 'Web build failed' }
+./infra/zip-web.ps1
 $job = aws amplify create-deployment --app-id $app.appId --branch-name main --region $region --output json | ConvertFrom-Json
-Invoke-WebRequest -Method Put -Uri $job.zipUploadUrl -InFile bin/web.zip -ContentType 'application/zip'
+Invoke-WebRequest -UseBasicParsing -Method Put -Uri $job.zipUploadUrl -InFile bin/web.zip -ContentType 'application/zip' | Out-Null
 aws amplify start-deployment --app-id $app.appId --branch-name main --job-id $job.jobId --region $region
 aws amplify get-job --app-id $app.appId --branch-name main --job-id $job.jobId --region $region --query job.summary.status
 ~~~

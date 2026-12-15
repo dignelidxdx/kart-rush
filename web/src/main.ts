@@ -67,6 +67,27 @@ async function boot() {
   };
   record();
   const held = new Set<string>();
+  const touchPointers = new Map<number, string>();
+  document.querySelectorAll<HTMLButtonElement>("#touch-controls [data-control]").forEach((button) => {
+    const code = button.dataset.control!;
+    const release = (pointerId: number) => {
+      if (touchPointers.get(pointerId) !== code) return;
+      touchPointers.delete(pointerId);
+      held.delete(code);
+      button.classList.remove("pressed");
+    };
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      touchPointers.set(event.pointerId, code);
+      held.add(code);
+      button.classList.add("pressed");
+      button.setPointerCapture(event.pointerId);
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"] as const) {
+      button.addEventListener(type, (event) => release(event.pointerId));
+    }
+  });
   let phase: "ready" | "countdown" | "race" | "result" = "ready";
   let paused = false,
     countdown = 0,
@@ -124,6 +145,8 @@ async function boot() {
   window.addEventListener("keyup", (e) => held.delete(e.code));
   window.addEventListener("blur", () => {
     held.clear();
+    touchPointers.clear();
+    document.querySelectorAll(".touch-button.pressed").forEach((button) => button.classList.remove("pressed"));
     if (!paused) toggle();
   });
   form.onsubmit = async (e) => {

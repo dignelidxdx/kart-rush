@@ -14,7 +14,7 @@ try {
     $env:VITE_API_ORIGIN = $ApiOrigin
     npm --prefix web run build
     if ($LASTEXITCODE) { throw 'Web build failed' }
-    Compress-Archive -Path web/dist/* -DestinationPath bin/web.zip -Force
+    & (Join-Path $PSScriptRoot 'zip-web.ps1')
 } finally {
     $env:GOOS, $env:GOARCH, $env:CGO_ENABLED, $env:VITE_API_ORIGIN = $previous
     Pop-Location

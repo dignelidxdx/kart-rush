@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Kart Rush · Orbit</title>
     <meta name="theme-color" content="#10152a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -26,9 +26,19 @@
           <p><kbd>WASD</kbd> or <kbd>↑ ↓ ← →</kbd> to drive</p>
           <p><b>Drift</b> Reach 36 km/h, then hold <kbd>Space</kbd> while steering left or right for 0.5 s.</p>
           <p><b>Turbo</b> When “RELEASE DRIFT” appears, release <kbd>Space</kbd> without braking.</p>
+          <p class="touch-hint">On phones, use the on-screen arrows and Drift button.</p>
           <p><kbd>P</kbd> Pause &nbsp; <kbd>R</kbd> Retry</p>
         </div>
       </details>
+      <section id="touch-controls" aria-label="Touch driving controls">
+        <div class="touch-pad" aria-label="Steering and acceleration">
+          <button class="touch-button up" data-control="ArrowUp" aria-label="Accelerate">▲</button>
+          <button class="touch-button left" data-control="ArrowLeft" aria-label="Steer left">◀</button>
+          <button class="touch-button down" data-control="ArrowDown" aria-label="Brake">▼</button>
+          <button class="touch-button right" data-control="ArrowRight" aria-label="Steer right">▶</button>
+        </div>
+        <button class="touch-button drift" data-control="Space" aria-label="Hold to drift">DRIFT</button>
+      </section>
       <span id="best">No ghost yet</span>
       <section id="overlay">
         <small id="label">TIME TRIAL &nbsp; / &nbsp; 1 LAP</small>

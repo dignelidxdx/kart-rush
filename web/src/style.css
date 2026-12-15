@@ -51,6 +51,7 @@ canvas {
   width: 100%;
   height: 100%;
   display: block;
+  touch-action: none;
 }
 #hud,
 #overlay,
@@ -149,8 +150,82 @@ kbd {
 #best { bottom: 4%; left: 4vw; padding: 8px 12px; }
 footer nav { display: flex; gap: 18px; }
 footer a { text-underline-offset: 3px; }
+#touch-controls {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 max(16px, env(safe-area-inset-bottom)) 0;
+  align-items: end;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 5vw, 42px);
+  pointer-events: none;
+}
+.touch-pad {
+  display: grid;
+  grid-template: repeat(2, 58px) / repeat(3, 58px);
+  gap: 6px;
+  grid-template-areas: ". up ." "left down right";
+}
+.touch-button {
+  min-width: 58px;
+  min-height: 58px;
+  padding: 8px;
+  border: 2px solid #ffffff80;
+  border-radius: 16px;
+  background: #10152acc;
+  color: #fff;
+  font-size: 20px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+}
+.touch-button.pressed { background: #d7ff44; color: #10152a; transform: scale(.96); }
+.touch-button.up { grid-area: up; }
+.touch-button.left { grid-area: left; }
+.touch-button.down { grid-area: down; }
+.touch-button.right { grid-area: right; }
+.touch-button.drift {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  color: #d7ff44;
+  font-size: 13px;
+  font-weight: 900;
+}
+.touch-hint { display: none; }
 @media (max-width: 900px) {
   footer { justify-content: center; gap: 6px 16px; text-align: center; }
   #best { font-size: 12px; }
   #boost { bottom: 15%; }
+}
+@media (pointer: coarse), (max-width: 700px) {
+  body { grid-template-rows: auto minmax(0, 1fr) auto; min-height: 100dvh; height: 100dvh; }
+  header { padding: 10px 14px; gap: 8px; font-size: 12px; }
+  header strong { font-size: 22px; }
+  header a { font-size: 11px; }
+  footer { padding: 8px 12px; font-size: 10px; gap: 4px 10px; }
+  footer nav { gap: 12px; }
+  #hud { padding: max(10px, env(safe-area-inset-top)) 12px 8px; gap: 6px; flex-wrap: nowrap; }
+  #hud span { padding: 7px 8px; font-size: clamp(11px, 3vw, 16px); }
+  #controls { top: 58px; right: 10px; width: min(250px, calc(100vw - 20px)); font-size: 12px; }
+  #controls:not([open]) { width: auto; }
+  #controls summary { padding: 8px 10px; }
+  #controls div { padding: 0 10px 10px; }
+  #controls p + p { margin-top: 6px; }
+  .touch-hint { display: block; }
+  #touch-controls { display: flex; }
+  #best { left: 10px; bottom: 10px; max-width: 42%; padding: 6px 8px; }
+  #boost { bottom: 112px; font-size: 12px; }
+  #overlay { left: 5%; top: 19%; padding: 16px; max-width: 90%; }
+  #overlay h1 { font-size: clamp(30px, 9vw, 52px); }
+}
+@media (max-height: 520px) and (pointer: coarse) {
+  header { padding-block: 5px; }
+  footer { display: none; }
+  .touch-pad { grid-template: repeat(2, 48px) / repeat(3, 48px); gap: 4px; }
+  .touch-button { min-width: 48px; min-height: 48px; }
+  .touch-button.drift { width: 68px; height: 68px; }
+  #touch-controls { padding-inline: 14px; }
+  #boost { bottom: 96px; }
 }
