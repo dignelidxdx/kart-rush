@@ -6,6 +6,7 @@ on:
     paths:
       - 'brief/**'
       - '.github/workflows/brief-pages.yml'
+      - '.github/workflows/static.yml'
 
 permissions:
   contents: read
